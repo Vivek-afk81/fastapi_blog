@@ -8,7 +8,7 @@ todos=[] # In-memory "database" — resets every time the server restarts
 class Todo(BaseModel):
     id:int
     title:str
-    completed:bool
+    completed:bool  # is task completed or not
 
 #create API
 @app.post("/todos")
@@ -18,7 +18,10 @@ def create_to_dos(todo:Todo):
         if existing.id==todo.id:
             raise HTTPException(status_code=400,detail="Todo with this id already exists")
     todos.append(todo)
-    return {"message": "Todo added", "data": todo}
+    return {
+        "message": "Todo added",
+        "data": todo
+        }
 
 
 #get API
@@ -26,6 +29,7 @@ def create_to_dos(todo:Todo):
 def get_to_dos():
     return todos
 
+# to get a single todo item by id
 @app.get("/todos/{todo_id}")
 def get_to_do(todo_id:int):
     for todo in todos:

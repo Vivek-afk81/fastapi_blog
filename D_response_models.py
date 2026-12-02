@@ -9,6 +9,7 @@ class User(BaseModel):
     email:str
     password:str
 
+#user response contains only those fields that we want to show to the user  s
 class UserResponse(BaseModel):
     name:str
     age:int

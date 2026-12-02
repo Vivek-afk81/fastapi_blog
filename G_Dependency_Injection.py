@@ -11,6 +11,8 @@ app=FastAPI()
 # def home(data=Depends(common_logic)):
 #     return data
 
+#--- Dependency injection with header
+
 def verify_tokens(token:str=Header(None)):
     if token!= "mysecrettoken":
         raise HTTPException(
@@ -27,6 +29,8 @@ def secure_data(user=Depends(verify_tokens)):
         "message":"secure data accessed",
         "user":user
     }
+
+#--- Reusable logc--- 
 
 # def get_current_user():
 #     return{
